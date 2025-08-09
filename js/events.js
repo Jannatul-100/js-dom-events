@@ -1,7 +1,7 @@
 //  html element like h1 e onclick use optional : option 1
     // <h1 onclick="console.log('you can click here')">DOM events</h1>
 
-// option-2: add onclick functtion on the html element  
+// option-2: add onclick function on the html element  
 // important we will use this
 function makeRed(){
      document.body.style.backgroundColor = 'red'
