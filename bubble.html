@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Bubble</title>
+
+    <style>
+        #item-2{
+            border: 2px solid gray;
+        }
+        ul{
+            border: 2px solid tomato;
+        }
+        body{
+            border: 2px solid green;
+        }
+        section{
+            border: 2px solid blue;
+        }
+    </style>
+</head>
+<body id="body">
+    <h1>Exploring event bubble</h1>
+    <section id="list-container">
+        <!-- ul>li#item-$*6>lorem5 -->
+        <ul id="list-ul">
+            <li id="item-1">Lorem ipsum dolor sit amet.</li>
+            <li id="item-2">Tempora magnam aliquam sequi omnis.</li>
+            <li id="item-3">Consequuntur explicabo earum harum aliquid.</li>
+            <li id="item-4">Itaque blanditiis repudiandae reiciendis ex.</li>
+            <li id="item-5">Soluta cum voluptatem possimus itaque.</li>
+            <li id="item-6">Unde officia optio autem dicta.</li>
+        </ul>
+    </section>
+
+    <script>
+        // document.getElementById('item-2').addEventListener('click', function(){
+        //     console.log('item-2 clicked');
+
+        // })
+        // // document.getElementById('item-2').addEventListener('click', function(event){
+        //     console.log('item-2 clicked');
+        //     // event bubble stop korte stopPropagation use hoy, uporer element e jabena bubble
+        //     event.stopPropagation();
+        // })
+
+        document.getElementById('item-2').addEventListener('click', function(event){
+            console.log('item-2 clicked');
+            // event.stopPropagation();
+            event.stopImmediatePropagation();
+           
+        })
+        document.getElementById('item-2').addEventListener('click', function(event){
+            console.log('item-2 1st clicked');
+            // event.stopPropagation();
+
+           
+        })
+        document.getElementById('item-2').addEventListener('click', function(event){
+            console.log('item-2 2nd clicked');
+           
+        })
+        document.getElementById('item-2').addEventListener('click', function(event){
+            console.log('item-2 3rd clicked');
+            
+        })
+
+        
+        document.getElementById('list-ul').addEventListener('click', function(){
+            console.log('ul clicked');
+        })
+        document.getElementById('list-container').addEventListener('click', function(){
+            console.log('Section container clicked');
+        })
+        document.getElementById('body').addEventListener('click', function(){
+            console.log('Body of the html clicked');
+        })
+    </script>
+</body>
+</html>

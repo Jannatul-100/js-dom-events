@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event delegate</title>
+</head>
+<body>
+    <h1>Explore Event Delegate</h1>
+    <section>
+        <!-- ul#list-container>li.item*6>lorem3 -->
+        <ul id="list-container">
+            <li class="item">Lorem, ipsum dolor.</li>
+            <li class="item">Nobis, expedita quia.</li>
+            <li class="item">Similique, minus reprehenderit.</li>
+            <li class="item">Ipsum, reprehenderit laboriosam?</li>
+            <li class="item">Est, architecto nihil!</li>
+            <li class="item">Dolorum, illum cupiditate.</li>
+        </ul>
+        <button id="btn-add-item">Add item</button>
+    </section>
+
+    <script>
+        // // child er node loop diye remove
+        // const items = document.getElementsByClassName('item');
+        // for(item of items){
+        //     // // item diye kora
+        //     // item.addEventListener('click', function(){
+        //     //     console.log(item);
+        //     // })
+
+        //     //     // event diye ber kora item
+        //     // item.addEventListener('click', function(event){
+        //     //     console.log(event.target);
+        //     // })
+
+        //     // // parent node ber kora shob item er
+        //     // item.addEventListener('click', function(event){
+        //     //     console.log(event.target.parentNode);
+        //     // })
+
+        //     // event theke jeta click korbo oita remove hobe
+        //     item.addEventListener('click', function(event){
+        //         event.target.parentNode.removeChild(event.target);
+        //     })
+        // }
+
+        // parent er node event er maddhome  giye child remove hobe
+        document.getElementById('list-container').addEventListener('click', function(event){
+                event.target.parentNode.removeChild(event.target);
+        })
+
+        document.getElementById('btn-add-item').addEventListener('click', function(){
+            const listContainer = document.getElementById('list-container');
+            const li = document.createElement('li');
+            li.innerText = 'Brand new item added';
+            li.classList.add('item');
+            listContainer.appendChild(li);
+        })
+    </script>
+    
+</body>
+</html>
